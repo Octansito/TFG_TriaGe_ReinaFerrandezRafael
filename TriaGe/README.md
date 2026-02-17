@@ -1,39 +1,30 @@
 ﻿# TriaGe - Base Flask + MySQL
 
 Proyecto inicial para aprender con una arquitectura simple:
+
 - Backend: Flask (Python)
 - Frontend: HTML + CSS (templates de Flask)
 - Base de datos: MySQL en Docker
 
-## 1) Levantar MySQL (Docker)
+1. Levantar MySQL (Docker)
 
-```powershell
 cd docker
 docker compose up -d
-```
+![alt text](image-1.png)
 
-MySQL quedara expuesto en `localhost:3307`.
+2. Preparar backend Flask y ejecutar app
 
-## 2) Preparar backend Flask
-
-```powershell
-cd ..\backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-## 3) Ejecutar aplicacion
-
-```powershell
+cd server
 flask run
-```
+![alt text](image-2.png)
 
-Abrir en navegador: `http://127.0.0.1:5000`
+Abrir en navegador: "http://127.0.0.1:5000"
+![alt text](image-3.png)
 
-## 4) Endpoint de salud
+3. Endpoint de salud
 
-`GET http://127.0.0.1:5000/health`
-
+Abrir en navegador: "http://127.0.0.1:5000/health"
 Devuelve JSON con estado de Flask y de la conexion MySQL.
+
+Captura de prueba:
+![alt text](image.png)
