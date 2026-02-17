@@ -1,0 +1,19 @@
+﻿#C
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: triage-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root1234
+      MYSQL_DATABASE: triage
+      MYSQL_USER: triage_user
+      MYSQL_PASSWORD: triage_pass
+      TZ: Europe/Madrid
+    ports:
+      - "3307:3306"
+    volumes:
+      - triage_db:/var/lib/mysql
+
+volumes:
+  triage_db:
